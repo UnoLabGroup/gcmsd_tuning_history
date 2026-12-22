@@ -5,6 +5,7 @@
 
 
 import os
+import traceback
 from pathlib import Path
 from pypdf import PdfReader
 import xlsxwriter
@@ -184,8 +185,13 @@ def main():
         print(f"Success: {reports[row]}")
             
     workbook.close()
-    print("Completed!")
+    input("Completed! Press Enter to exit...")
     
     
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        input("\nAn error occurred. Press Enter to exit...")
+        
